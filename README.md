@@ -16,7 +16,7 @@ MAC is a clean, modern landing page template for digital marketing, SEO and crea
 
 ## Quick start
 
-Requires Node.js 20.19+ (or 22.12+) and pnpm (npm or yarn also work).
+Requires Node.js 22.23.4+ (required by Astro 7) and pnpm (npm or yarn also work).
 
 ```bash
 pnpm install
@@ -48,6 +48,10 @@ MSYS_NO_PATHCONV=1 BASE_PATH=/Agency/ pnpm build
 
 On Netlify or Vercel use build command `pnpm build` and output directory `dist`; set the variables in the host's
 dashboard only if you need them.
+
+**GitHub Pages**: `.github/workflows/deploy.yml` builds and publishes the site on every push to `main`, setting
+`BASE_PATH` and `SITE_URL` from the repository's Pages settings (so a custom domain works too). Turn it on once under
+the repository's **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Project structure
 
