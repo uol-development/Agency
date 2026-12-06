@@ -27,6 +27,28 @@ pnpm preview    # preview the production build
 
 Upload the contents of `dist/` to any static host (Netlify, Vercel, GitHub Pages, S3, your own server …).
 
+## Deploying
+
+By default the site is built for the root of a domain (`https://www.youragency.com/`), which is what Netlify, Vercel,
+Cloudflare Pages and most servers expect. Two environment variables adjust that at build time, no file edits needed:
+
+| Variable    | Example                      | Use it when                                                                      |
+| ----------- | ---------------------------- | -------------------------------------------------------------------------------- |
+| `SITE_URL`  | `https://www.youragency.com` | you add canonical URLs or a sitemap                                              |
+| `BASE_PATH` | `/Agency/`                   | the site lives in a sub-folder, e.g. `https://uol-development.github.io/Agency/` |
+
+```bash
+# PowerShell
+$env:BASE_PATH = '/Agency/'; pnpm build
+# macOS / Linux
+BASE_PATH=/Agency/ pnpm build
+# Git Bash on Windows (stops it turning /Agency/ into a C:/… path)
+MSYS_NO_PATHCONV=1 BASE_PATH=/Agency/ pnpm build
+```
+
+On Netlify or Vercel use build command `pnpm build` and output directory `dist`; set the variables in the host's
+dashboard only if you need them.
+
 ## Project structure
 
 ```
